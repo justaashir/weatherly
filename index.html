@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#081321" />
+  <meta name="description" content="A beautiful, fast weather forecast app." />
+  <title>Weatherly — Weather at a glance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><span class="orb orb-one"></span><span class="orb orb-two"></span><span class="grain"></span></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Weatherly home"><span class="brand-mark">◒</span><span>weatherly</span></a>
+      <div class="actions">
+        <button class="icon-button" id="locateBtn" title="Use my location" aria-label="Use my location">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v4l3 2"/></svg>
+        </button>
+        <div class="unit-toggle" aria-label="Temperature unit"><button class="active" data-unit="celsius">°C</button><button data-unit="fahrenheit">°F</button></div>
+      </div>
+    </header>
+    <section class="search-section">
+      <p class="eyebrow">LIVE FORECAST</p>
+      <h1>Weather, without<br><em>the noise.</em></h1>
+      <form class="search" id="searchForm" autocomplete="off">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="searchInput" type="search" placeholder="Search city or place…" aria-label="Search city" />
+        <button type="submit">Search</button>
+        <div class="suggestions" id="suggestions" role="listbox"></div>
+      </form>
+      <p class="status" id="status" role="status"></p>
+    </section>
+    <section id="weather" class="weather-content hidden" aria-live="polite">
+      <article class="current-card glass">
+        <div class="current-main"><div><div class="place-row"><span class="location-dot"></span><h2 id="placeName">—</h2></div><p id="localTime" class="muted">—</p></div><div class="weather-icon large" id="currentIcon"></div></div>
+        <div class="temperature-row"><div><span class="temperature" id="temperature">—</span><span class="degree">°</span></div><div class="condition"><strong id="condition">—</strong><span id="feelsLike">Feels like —</span></div></div>
+        <div class="metrics"><div><span class="metric-icon">◉</span><p>Humidity<strong id="humidity">—</strong></p></div><div><span class="metric-icon">↗</span><p>Wind<strong id="wind">—</strong></p></div><div><span class="metric-icon">◌</span><p>Visibility<strong id="visibility">—</strong></p></div><div><span class="metric-icon">☀</span><p>UV index<strong id="uv">—</strong></p></div></div>
+      </article>
+      <section class="forecast-section"><div class="section-heading"><div><p class="eyebrow">NEXT 24 HOURS</p><h3>Hourly forecast</h3></div><p id="highLow" class="high-low"></p></div><div class="hourly-scroll" id="hourlyForecast"></div></section>
+      <section class="week-section glass"><div class="section-heading"><div><p class="eyebrow">THE WEEK AHEAD</p><h3>7-day forecast</h3></div></div><div class="week-list" id="weeklyForecast"></div></section>
+    </section>
+    <section id="welcome" class="welcome-card glass"><div class="welcome-icon">⌁</div><div><h3>Start with a city</h3><p>Search anywhere in the world, or use your current location for a precise forecast.</p></div></section>
+    <footer>Forecast data by Open-Meteo · No tracking, no weather drama.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
